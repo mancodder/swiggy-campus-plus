@@ -16,6 +16,6 @@ ENV CORS_ORIGINS=*
 ENV AI_PROVIDER=auto
 ENV SWIGGY_MCP_URL=https://mcp.swiggy.com/food
 
-EXPOSE 7860
+EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
